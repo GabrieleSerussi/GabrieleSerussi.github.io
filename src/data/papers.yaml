@@ -21,8 +21,10 @@
   selected: true
   emphasis: lead
   hook: "Each question forces a model to combine at least three cues from different parts of a video, and 13 Video-LLMs score only 31 to 42%."
-  # Impact shown as a badge. Hugging Face API, 11,424 all-time downloads on 2026-10-25.
-  proof: "11k+ dataset downloads"
+  # Impact shown as a badge. Hugging Face API, 34,089 all-time downloads on 2026-12-14. HERBench is
+  # also an lmms-eval task (herbench_full, herbench_lite), merged on 2026-09-02 (PR #1504, opened by
+  # Gabriele).
+  proof: "34k+ dataset downloads"
   tldr: "HERBench forces video models to aggregate evidence: each of its 26,806 questions needs at least three separate cues from distinct parts of the video, and 13 state-of-the-art Video-LLMs reach only 31 to 42% (random is 20%)."
   keywords: ["video question answering", "VideoQA benchmark", "multi-evidence reasoning", "long video understanding", "Video-LLMs", "frame selection"]
   # The published abstract, verbatim apart from LaTeX markup (source: CVF).
