@@ -151,7 +151,7 @@
       pages={472--479}
     }
 
-# arXiv 2612.09450 v1 (2026-12-06), from Decart. Abstract and Section 1: against the base Lucy model,
+# arXiv 2612.09450 v1 (2026-12-06). Abstract and Section 1: against the base Lucy model,
 # RTR cuts trajectory error by 73.6% for ball interaction, 67.8% for cat following and 21.3% for
 # punching bag interaction. The teaser is the poster frame of the overview video on the project page.
 - id: rtr
@@ -165,7 +165,7 @@
   selected: true
   emphasis: standard
   hook: "Keeps virtual objects in a real-time video world model on course over long interactions, with 73.6% less trajectory error than the base model for ball interaction."
-  tldr: "Recover, Then Reinforce post-trains a distilled real-time video world model in two stages, first transferring what its many-step teacher learns from interaction data and then reinforcing it on its own rollouts, and cuts trajectory error on Decart's Lucy by 73.6% for ball interaction, 67.8% for cat following and 21.3% for punching bag interaction."
+  tldr: "Recover, Then Reinforce post-trains a distilled real-time video world model in two stages, first transferring what its many-step teacher learns from interaction data and then reinforcing it on its own rollouts, and cuts trajectory error on Lucy by 73.6% for ball interaction, 67.8% for cat following and 21.3% for punching bag interaction."
   keywords: ["world models", "interactive video generation", "real-time video-to-video generation", "autoregressive video generation", "distillation", "reinforcement learning", "task vectors", "credit assignment"]
   # The published abstract, verbatim apart from LaTeX markup (source: arXiv).
   abstract: "World models enable interactive generation by evolving virtual environments in response to user actions. While traditionally driven by discrete controls, real-time video-to-video world models support richer interactions by continuously responding to visual inputs. Such interactions can span long horizons, requiring the generated world to remain consistent with the input. However, these behaviors are often sparsely represented in training data and fragile in aggressively distilled autoregressive generators. Mode-seeking distillation can suppress rare interaction trajectories, leaving successful behaviors inaccessible to reinforcement learning; supervised fine-tuning on the few-step model can degrade generation quality. We introduce Recover, Then Reinforce (RTR), a two-stage post-training framework for enhancing long-horizon interactions in distilled autoregressive models. The recovery stage fine-tunes the non-distilled teacher on interaction data and transfers the resulting task vector to the distilled generator, making successful interactions reachable without redistillation. The reinforcement stage optimizes the recovered generator using its own rollouts through Dual-horizon Autoregressive Video Policy Optimization (DAVPO), which estimates each chunk’s advantage at two horizons: short-horizon credit captures its immediate consequences, while long-horizon credit captures its impact over the remainder of the episode. We evaluate RTR on Lucy, a real-time video world model, across three interaction scenarios: ball interaction, cat following, and punching bag interaction. RTR reduces trajectory error by 73.6%, 67.8%, and 21.3% over the baseline. Live deployments demonstrate that these improvements persist during real-time interaction."

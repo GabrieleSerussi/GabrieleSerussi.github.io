@@ -7,7 +7,7 @@
 
 - id: rtr-arxiv
   date: 2026-12-06
-  text: "[Recover, Then Reinforce](/research/rtr/), which post-trains Decart's real-time video world model for long interactions, was posted to arXiv."
+  text: "[Recover, Then Reinforce](/research/rtr/), which post-trains a real-time video world model for long interactions, was posted to arXiv."
 
 # Date of the lab's announcement of the grant; Gabriele asked to leave out the number funded.
 - id: most-grant-2026
