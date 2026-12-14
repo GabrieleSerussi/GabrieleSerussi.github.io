@@ -5,6 +5,10 @@
 # submission dates, the AdaptFM workshop day (icml.cc) and the HERBench poster session
 # (cvpr.thecvf.com).
 
+- id: rtr-arxiv
+  date: 2026-12-06
+  text: "[Recover, Then Reinforce](/research/rtr/), which post-trains Decart's real-time video world model for long interactions, was posted to arXiv."
+
 # Date of the lab's announcement of the grant; Gabriele asked to leave out the number funded.
 - id: most-grant-2026
   date: 2026-10-25
