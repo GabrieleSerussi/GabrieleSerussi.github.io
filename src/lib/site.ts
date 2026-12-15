@@ -50,6 +50,8 @@ const MD_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 export const hasMdLink = (text: string): boolean => new RegExp(MD_LINK.source).test(text);
 
 const MD_BOLD = /\*\*([^*]+)\*\*/g;
+/** ":decart: " before a word: the Hero draws that organisation's small mark there. */
+export const MD_MARK = /:([a-z][a-z-]*):\s*/g;
 
 /** Escapes text and turns [label](url) into links and **text** into bold. Nothing else is interpreted. */
 export const inlineMd = (text: string): string =>
@@ -61,7 +63,8 @@ export const inlineMd = (text: string): string =>
 export const stripMd = (text: string, base: string): string =>
   text
     .replace(MD_LINK, (_match, label: string, href: string) => `${label} (${new URL(href, base).href})`)
-    .replace(MD_BOLD, '$1');
+    .replace(MD_BOLD, '$1')
+    .replace(MD_MARK, '');
 
 /** "@GSerussi" from an x.com or twitter.com profile URL. */
 export const xHandle = (url: string | undefined): string | undefined => {

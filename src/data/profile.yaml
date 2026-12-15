@@ -8,19 +8,20 @@ me:
   tagline: I build world models that spend only the compute they need.
   # The bio under the headline, modelled on Roy Amoyal's (Gabriele's choice, 2026-10-29): who and
   # where, the research area with its subtopics, then one research thread and what it led to.
-  # [label](url) makes a link and **text** is bold. Advisors are the only personal names on the
+  # [label](url) makes a link and **text** is bold. :name: puts the small mark
+  # src/assets/logos/<name>-mark.png before the next word. Advisors are the only personal names on the
   # site outside author lists. No location (his choice).
   intro:
     - >-
       I'm a PhD student at [Ben-Gurion University](https://www.bgu.ac.il/en/) under the
       supervision of [Prof. Chaim Baskin](https://chaimbaskin.bgu.ac.il/) in the
-      [INSIGHT Lab](https://insight.bgu.ac.il/), and a Research Intern at
-      [Decart](https://decart.ai), where I work on real-time video generation.
+      [INSIGHT Lab](https://insight.bgu.ac.il/).
     - >-
       My research is in **efficient world models**: long-video understanding, real-time video
-      generation, video retrieval and robotics. I was previously a Research Intern at the
-      [Bosch Center for AI](https://www.bosch-ai.com/), and I hold an MSc in Computer Science
-      from the Technion and a BSc in Computer Engineering from Sapienza University of Rome.
+      generation, video retrieval and robotics. I was previously a Research Intern at
+      **[:decart: Decart](https://decart.ai)** and at the [Bosch Center for AI](https://www.bosch-ai.com/),
+      and I hold an MSc in Computer Science from the Technion and a BSc in Computer Engineering
+      from Sapienza University of Rome.
     - >-
       In my PhD, I've been studying what a model needs to see and remember to understand a long
       video, and how to keep only that. This line of work has led to papers at **CVPR 2026** and
@@ -30,8 +31,8 @@ me:
       **ICML 2026** and **IROS 2024**.
   # Search results and link previews show this. Keep it under 160 characters.
   description: >-
-    Gabriele Serussi is an AI researcher working on efficient world models and video AI, at
-    Ben-Gurion University's INSIGHT Lab and at Decart.
+    Gabriele Serussi is an AI researcher working on efficient world models and video AI at
+    Ben-Gurion University's INSIGHT Lab.
   affiliations:
     - role: PhD student
       org: INSIGHT Lab, Ben-Gurion University
@@ -40,22 +41,14 @@ me:
       lab: INSIGHT Lab
       mark: bgu
       kind: university
-    - role: Research Intern
-      org: Decart
-      url: https://decart.ai
-      mark: decart
-      kind: company
   # Official names, for structured data only.
   # The logo row under the hero, in this order. Files in src/assets/logos/: <file>.png in colour,
   # <file>-dark.png for dark mode. The INSIGHT and BGU dark versions are the bright logos from the
-  # INSIGHT Lab site's header (img/logo.png and img/logo-uni.png); Decart's is white.
+  # INSIGHT Lab site's header (img/logo.png and img/logo-uni.png). Current affiliations only.
   logos:
     - file: insight-lab
       label: INSIGHT Lab
       url: https://insight.bgu.ac.il/
-    - file: decart
-      label: Decart
-      url: https://decart.ai
     - file: bgu
       label: Ben-Gurion University of the Negev
       url: https://www.bgu.ac.il/en/
@@ -71,9 +64,10 @@ me:
     short: >-
       Gabriele Serussi is an AI researcher working on efficient world models and video AI. He is a
       PhD student at Ben-Gurion University of the Negev, advised by Prof. Chaim Baskin in the
-      INSIGHT Lab, and a Research Intern at Decart, where he works on real-time video generation.
+      INSIGHT Lab, and was previously a Research Intern at Decart and at the Bosch Center for
+      Artificial Intelligence.
     long: |-
-      Gabriele Serussi is an AI researcher working on efficient world models: models that understand video, generate it and act on it while spending only the compute they need. He is a PhD student in Electrical and Computer Engineering at Ben-Gurion University of the Negev, advised by Prof. Chaim Baskin in the INSIGHT Lab, and a Research Intern at Decart, where he works on real-time video generation. Before that, he was a Research Intern at the Bosch Center for Artificial Intelligence, supervised by Prof. Chaim Baskin and Dotan Di Castro, working on video retrieval and on fusing vision with radar.
+      Gabriele Serussi is an AI researcher working on efficient world models: models that understand video, generate it and act on it while spending only the compute they need. He is a PhD student in Electrical and Computer Engineering at Ben-Gurion University of the Negev, advised by Prof. Chaim Baskin in the INSIGHT Lab. He was previously a Research Intern at Decart, where he worked on real-time video generation, and before that at the Bosch Center for Artificial Intelligence, supervised by Prof. Chaim Baskin and Dotan Di Castro, working on video retrieval and on fusing vision with radar.
 
       His research covers long-video understanding, generative world models and robotics. It includes HERBench (CVPR 2026), a video question answering benchmark in which every question needs at least three separate cues from the video, now part of the lmms-eval toolkit, with more than 34,000 dataset downloads; Structured Diffusion Bridges (ICML 2026), which translate between modalities with less paired data; HiMu (WACV 2027), a training-free frame selector for long videos; VEDJE, a cached reranker for scalable video-text retrieval presented at an ICML 2026 workshop; Recover, Then Reinforce, which post-trains a real-time video world model so that long interactions stay consistent; and a drone that localizes itself from its own rotor noise (IROS 2024, oral pitch). He also co-wrote a research grant on the adversarial evaluation of generative AI, funded by Israel's Ministry of Innovation, Science and Technology.
 
@@ -122,12 +116,13 @@ me:
       - title: Disaggregated inference
         text: Serving large models efficiently across different kinds of hardware.
 
-  # Experience and education, newest first. "logo" is a square mark in src/assets/logos/<logo>-mark.png;
+  # Experience and education, newest first. Decart: May 2026 (Gabriele, 2026-10-25) until he left
+  # in 2026 (he said so on 2026-12-15). "logo" is a square mark in src/assets/logos/<logo>-mark.png;
   # without one the entry shows the organisation's initial. Dates come from ORCID.
   timeline:
     - org: Decart
       role: Research Intern, real-time video generation
-      when: 2026 to present
+      when: "2026"
       url: https://decart.ai
       logo: decart
     # November 2024 to March 2026 (Gabriele, 2026-10-26; not on ORCID). PREGEN lists "Bosch Center

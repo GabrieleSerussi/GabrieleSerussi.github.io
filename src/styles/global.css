@@ -151,6 +151,22 @@ a:hover {
   }
 }
 
+/* The smallest phones (320 to 360px): a tighter menu so the name and both links fit on one line. */
+@media (max-width: 23rem) {
+  .nav {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    font-size: 1.05rem;
+  }
+
+  .nav ul {
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+}
+
 /* Pills: profile links and actions */
 .pills {
   display: flex;
@@ -192,37 +208,147 @@ a:hover {
   color: var(--accent-ink);
 }
 
-/* Hero: identity row, the mission as one large sentence, the bio, then callout and logos */
+/*
+  Hero: name, roles and profile links, the mission as one large sentence, the bio, then the
+  portrait, the callout and the logos. One grid, three arrangements:
+  - phones: a small portrait beside the name, everything else full width below it;
+  - tablets: a larger portrait beside the name, roles and links;
+  - wide screens: two columns, the text on the left and the portrait, callout and logos on the right.
+*/
 .hero {
-  padding-top: clamp(2rem, 1rem + 3vw, 3.25rem);
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-areas:
+    'photo name'
+    'roles roles'
+    'pills pills'
+    'mission mission'
+    'intro intro'
+    'foot foot';
+  column-gap: 1.1rem;
+  padding-top: clamp(1.75rem, 1rem + 3vw, 3.25rem);
 }
 
-.hero-id {
-  display: grid;
-  gap: 1.25rem;
+.hero-who,
+.hero-aside {
+  display: contents;
+}
+
+.hero .name {
+  grid-area: name;
+  align-self: center;
+}
+
+.hero .roles {
+  grid-area: roles;
+  margin-top: 1.1rem;
+}
+
+.hero .pills {
+  grid-area: pills;
+}
+
+.hero .mission {
+  grid-area: mission;
+}
+
+.hero .intro {
+  grid-area: intro;
+}
+
+.hero .photo {
+  grid-area: photo;
+}
+
+.hero-foot {
+  grid-area: foot;
+}
+
+@media (max-width: 47.99rem) {
+  .hero .pills {
+    gap: 0.4rem;
+  }
+
+  .hero .pill {
+    min-height: 2.25rem;
+    padding: 0 0.8rem;
+  }
 }
 
 @media (min-width: 48rem) {
-  .hero-id {
+  .hero {
     grid-template-columns: 9rem minmax(0, 1fr);
-    align-items: center;
-    gap: 2.25rem;
+    grid-template-areas:
+      'photo who'
+      'mission mission'
+      'intro intro'
+      'foot foot';
+    column-gap: 2.25rem;
+  }
+
+  .hero-who {
+    display: block;
+    grid-area: who;
+    align-self: center;
+  }
+
+  .hero .roles {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 22vw, 18rem);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'who aside'
+      'mission aside'
+      'intro aside';
+    column-gap: clamp(3rem, 1rem + 4vw, 4.5rem);
+  }
+
+  .hero-who {
+    align-self: start;
+  }
+
+  .hero-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    grid-area: aside;
+    align-self: start;
+    padding-top: 0.35rem;
+  }
+
+  .hero .photo {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .hero .hero-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    margin-top: 0;
+  }
+
+  .hero-foot .logos {
+    gap: 0.75rem 1.25rem;
+  }
+
+  .hero-foot .logos a {
+    height: 1.6rem;
   }
 }
 
 .photo {
-  width: 7.5rem;
+  width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--tile);
-}
-
-@media (min-width: 48rem) {
-  .photo {
-    width: 9rem;
-  }
 }
 
 .photo img {
@@ -280,6 +406,12 @@ a:hover {
   margin-top: 1.1rem;
 }
 
+@media (max-width: 47.99rem) {
+  .hero .pills {
+    margin-top: 0.9rem;
+  }
+}
+
 .mission {
   margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
   max-width: 30ch;
@@ -308,6 +440,17 @@ a:hover {
 
 .intro strong {
   font-weight: 650;
+}
+
+/* A small organisation mark before its name in the intro, like the marks next to the roles. */
+.intro .inline-mark {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-inline-end: 0.3em;
+  border-radius: 3px;
+  background: var(--tile);
+  vertical-align: -0.16em;
 }
 
 .hero-foot {
@@ -358,10 +501,6 @@ a:hover {
   height: 100%;
 }
 
-.logos img[data-logo='decart'] {
-  height: 72%;
-}
-
 /* Sections */
 .section {
   margin-top: var(--section);
@@ -391,6 +530,30 @@ a:hover {
 .highlights {
   display: grid;
   gap: 1.75rem 1.25rem;
+}
+
+/* Phones: a row to swipe through, with the next card peeking in, instead of four tall cards. */
+@media (max-width: 29.99rem) {
+  .highlights {
+    display: flex;
+    gap: 0.9rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .highlights::-webkit-scrollbar {
+    display: none;
+  }
+
+  .highlight {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
 }
 
 @media (min-width: 30rem) {
@@ -764,6 +927,19 @@ a:hover {
 
 .timeline li + li {
   border-top: 1px solid var(--line);
+}
+
+@media (max-width: 39.99rem) {
+  .timeline li {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .timeline .mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 10px;
+  }
 }
 
 @media (min-width: 40rem) {

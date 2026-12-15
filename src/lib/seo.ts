@@ -38,7 +38,11 @@ export function personNode(profile: Profile, site: URL, image?: string) {
     url: site.href,
     description: profile.description,
     ...(image ? { image } : {}),
-    ...(company ? { jobTitle: company.role, worksFor: organization(company, 'Organization') } : {}),
+    ...(company
+      ? { jobTitle: company.role, worksFor: organization(company, 'Organization') }
+      : universities[0]
+        ? { jobTitle: universities[0].role }
+        : {}),
     ...(universities.length > 0 ? { affiliation: universities.map((a) => organization(a, 'CollegeOrUniversity')) } : {}),
     ...(labs.length > 0
       ? {
