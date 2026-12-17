@@ -5,6 +5,11 @@
 # submission dates, the AdaptFM workshop day (icml.cc) and the HERBench poster session
 # (cvpr.thecvf.com).
 
+# Gabriele announced the ICLR 2027 acceptance on 2026-12-17.
+- id: iclr-2027-vedje
+  date: 2026-12-17
+  text: "[VEDJE](/research/vedje/), a cached reranker for scalable video-text retrieval, was accepted at ICLR 2027."
+
 - id: rtr-arxiv
   date: 2026-12-06
   text: "[Recover, Then Reinforce](/research/rtr/), which post-trains a real-time video world model for long interactions, was posted to arXiv."

@@ -49,6 +49,46 @@
         pages     = {4505-4514}
     }
 
+# arXiv 2610.11850 (v2, 2026-10-12) marks Shahaf Wagner and Gabriele Serussi as equal contributors.
+# Accepted at ICLR 2027 (Gabriele, 2026-12-17). Earlier presented at the ICML 2026 AdaptFM workshop.
+# The BibTeX stays the arXiv export until an official ICLR one exists.
+- id: vedje
+  title: "VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval"
+  short: VEDJE
+  authors: ["Shahaf Wagner*", "Gabriele Serussi*", "Dan Ben Ami", "Tomer Galanti", "Chaim Baskin"]
+  venue: "ICLR 2027"
+  also_presented: "ICML 2026 Workshop (AdaptFM)"
+  type: conference
+  role: "co-first author"
+  theme: "efficient video understanding"
+  selected: true
+  emphasis: lead
+  # Table 1: VEDJE 59.8 T2V R@1 on MSR-VTT with about 157M online parameters (Figure 1); LamRA, the
+  # VideoChat-Flash-7B reproduction with a 7.6B base decoder, 59.7. 7.6B / 157M is about 48.
+  hook: "Matches a 7.6B-parameter multimodal LLM retriever on MSR-VTT with about 157M online parameters."
+  tldr: "VEDJE matches a 7.6B-parameter multimodal LLM retriever on MSR-VTT text-to-video retrieval (59.8 against 59.7 R@1) with about 157M online parameters, roughly 48 times fewer, by encoding each video once into a compact cache read by a 33M-parameter reranker."
+  keywords: ["video-text retrieval", "reranking", "cross-encoder", "video caching", "efficient retrieval", "MSR-VTT"]
+  # The published abstract, verbatim apart from LaTeX markup (source: arXiv).
+  abstract: "Finding the right video often requires distinguishing similar scenes in which different events occur. Joint matching improves retrieval, but processing rich video representations for each query is costly. VEDJE compresses features within sampled frames while keeping their representations separate in a reusable cache. Feature-change prediction supplies an auxiliary training signal that improves retrieval from the compressed cache without adding work at query time. On MSR-VTT, MSVD, DiDeMo, and ActivityNet, VEDJE improves R@1 over matched first-stage retrievers in both retrieval directions. On MSR-VTT, it reaches 59.8 text-to-video R@1 with a fine-tuned VideoCLIP-XL first stage. In the VideoPrism configuration, shrinking the per-video cache fourfold to 12 KiB preserves text-to-video recall within 0.2 points. These results show that accurate video search can operate on compact evidence, encoded once and reused as new queries arrive."
+  abstract_source: arXiv
+  venue_full: "International Conference on Learning Representations (ICLR)"
+  teaser_alt: "Plot of MSR-VTT text-to-video R@1 against online model parameters, with VEDJE marked at 59.8 and about 157M parameters among published systems from 63M to 7.6B."
+  links:
+    arxiv: "https://arxiv.org/abs/2610.11850"
+    openreview: "https://openreview.net/forum?id=ZqB0Ab4juk"
+    project: "https://gabrieleserussi.github.io/vedje/"
+    code: "https://github.com/GabrieleSerussi/vedje"
+  bibtex: |-
+    @misc{wagner2026vedjevideoefficientdiscriminativejoint,
+          title={VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval},
+          author={Shahaf Wagner and Gabriele Serussi and Dan Ben Ami and Tomer Galanti and Chaim Baskin},
+          year={2026},
+          eprint={2610.11850},
+          archivePrefix={arXiv},
+          primaryClass={cs.CV},
+          url={https://arxiv.org/abs/2610.11850},
+    }
+
 - id: sdb
   title: "Structured Diffusion Bridges: Inductive Bias for Denoising Diffusion Bridges"
   short: Structured Diffusion Bridges
@@ -124,7 +164,7 @@
   role: "co-first author"
   theme: "robotics and acoustics"
   selected: true
-  emphasis: lead
+  emphasis: standard
   # Results: learned phases beat the best handcrafted modulation by over 2.7 times, in simulation
   # fitted to real rotor recordings.
   hook: "A drone that localizes itself by listening to its own rotor noise, which it learns to shape."
@@ -185,43 +225,6 @@
           archivePrefix={arXiv},
           primaryClass={cs.CV},
           url={https://arxiv.org/abs/2612.09450},
-    }
-
-# arXiv 2610.11850 (v2, 2026-10-12) marks Shahaf Wagner and Gabriele Serussi as equal contributors.
-- id: vedje
-  title: "VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval"
-  short: VEDJE
-  authors: ["Shahaf Wagner*", "Gabriele Serussi*", "Dan Ben Ami", "Tomer Galanti", "Chaim Baskin"]
-  venue: "ICML 2026 Workshop (AdaptFM)"
-  type: workshop
-  role: "co-first author"
-  theme: "efficient video understanding"
-  selected: true
-  emphasis: standard
-  # Table 1: VEDJE 59.8 T2V R@1 on MSR-VTT with about 157M online parameters (Figure 1); LamRA, the
-  # VideoChat-Flash-7B reproduction with a 7.6B base decoder, 59.7. 7.6B / 157M is about 48.
-  hook: "Matches a 7.6B-parameter multimodal LLM retriever on MSR-VTT with about 157M online parameters."
-  tldr: "VEDJE matches a 7.6B-parameter multimodal LLM retriever on MSR-VTT text-to-video retrieval (59.8 against 59.7 R@1) with about 157M online parameters, roughly 48 times fewer, by encoding each video once into a compact cache read by a 33M-parameter reranker."
-  keywords: ["video-text retrieval", "reranking", "cross-encoder", "video caching", "efficient retrieval", "MSR-VTT"]
-  # The published abstract, verbatim apart from LaTeX markup (source: arXiv).
-  abstract: "Finding the right video often requires distinguishing similar scenes in which different events occur. Joint matching improves retrieval, but processing rich video representations for each query is costly. VEDJE compresses features within sampled frames while keeping their representations separate in a reusable cache. Feature-change prediction supplies an auxiliary training signal that improves retrieval from the compressed cache without adding work at query time. On MSR-VTT, MSVD, DiDeMo, and ActivityNet, VEDJE improves R@1 over matched first-stage retrievers in both retrieval directions. On MSR-VTT, it reaches 59.8 text-to-video R@1 with a fine-tuned VideoCLIP-XL first stage. In the VideoPrism configuration, shrinking the per-video cache fourfold to 12 KiB preserves text-to-video recall within 0.2 points. These results show that accurate video search can operate on compact evidence, encoded once and reused as new queries arrive."
-  abstract_source: arXiv
-  venue_full: "AdaptFM: Resource-Adaptive Foundation Model Inference, ICML 2026 Workshop"
-  teaser_alt: "Plot of MSR-VTT text-to-video R@1 against online model parameters, with VEDJE marked at 59.8 and about 157M parameters among published systems from 63M to 7.6B."
-  links:
-    arxiv: "https://arxiv.org/abs/2610.11850"
-    openreview: "https://openreview.net/forum?id=ZqB0Ab4juk"
-    project: "https://gabrieleserussi.github.io/vedje/"
-    code: "https://github.com/GabrieleSerussi/vedje"
-  bibtex: |-
-    @misc{wagner2026vedjevideoefficientdiscriminativejoint,
-          title={VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval},
-          author={Shahaf Wagner and Gabriele Serussi and Dan Ben Ami and Tomer Galanti and Chaim Baskin},
-          year={2026},
-          eprint={2610.11850},
-          archivePrefix={arXiv},
-          primaryClass={cs.CV},
-          url={https://arxiv.org/abs/2610.11850},
     }
 
 - id: pregen

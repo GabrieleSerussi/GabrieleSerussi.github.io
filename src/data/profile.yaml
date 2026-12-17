@@ -32,7 +32,7 @@ me:
       **WACV 2027**, and our benchmark HERBench is now part of
       [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/herbench),
       a widely used toolkit for evaluating multimodal models. I've also published at
-      **ICML 2026** and **IROS 2024**.
+      **ICLR 2027**, **ICML 2026** and **IROS 2024**.
   # Search results and link previews show this. Keep it under 160 characters.
   description: >-
     Gabriele Serussi is an AI researcher working on efficient world models and video AI at
@@ -73,7 +73,7 @@ me:
     long: |-
       Gabriele Serussi is an AI researcher working on efficient world models: models that understand video, generate it and act on it while spending only the compute they need. He is a PhD student in Electrical and Computer Engineering at Ben-Gurion University of the Negev, advised by Prof. Chaim Baskin in the INSIGHT Lab. He was previously a Research Intern at Decart, which was acquired by Amazon and where he worked on real-time video generation, and before that at the Bosch Center for Artificial Intelligence, supervised by Prof. Chaim Baskin and Dotan Di Castro, working on video retrieval and on fusing vision with radar.
 
-      His research covers long-video understanding, generative world models and robotics. It includes HERBench (CVPR 2026), a video question answering benchmark in which every question needs at least three separate cues from the video, now part of the lmms-eval toolkit, with more than 34,000 dataset downloads; Structured Diffusion Bridges (ICML 2026), which translate between modalities with less paired data; HiMu (WACV 2027), a training-free frame selector for long videos; VEDJE, a cached reranker for scalable video-text retrieval presented at an ICML 2026 workshop; Recover, Then Reinforce, which post-trains a real-time video world model so that long interactions stay consistent; and a drone that localizes itself from its own rotor noise (IROS 2024, oral pitch). He also co-wrote a research grant on the adversarial evaluation of generative AI, funded by Israel's Ministry of Innovation, Science and Technology.
+      His research covers long-video understanding, generative world models and robotics. It includes HERBench (CVPR 2026), a video question answering benchmark in which every question needs at least three separate cues from the video, now part of the lmms-eval toolkit, with more than 34,000 dataset downloads; Structured Diffusion Bridges (ICML 2026), which translate between modalities with less paired data; HiMu (WACV 2027), a training-free frame selector for long videos; VEDJE (ICLR 2027), a cached reranker for scalable video-text retrieval; Recover, Then Reinforce, which post-trains a real-time video world model so that long interactions stay consistent; and a drone that localizes itself from its own rotor noise (IROS 2024, oral pitch). He also co-wrote a research grant on the adversarial evaluation of generative AI, funded by Israel's Ministry of Innovation, Science and Technology.
 
       He holds an MSc in Computer Science from the Technion, advised by Prof. Alex Bronstein and Prof. Chaim Baskin, and a BSc in Computer Engineering from Sapienza University of Rome.
 
