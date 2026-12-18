@@ -20,7 +20,7 @@ interface Props {
   me?: string[];
   /** X handle for link previews, e.g. "@GSerussi". */
   twitter?: string;
-  current?: 'home' | 'publications';
+  current?: 'home' | 'publications' | 'cv';
   /** Search Console and Bing Webmaster ownership codes; only the homepage needs them. */
   verification?: { google?: string; bing?: string };
   image?: { url: string; width: number; height: number; alt: string };
@@ -35,6 +35,7 @@ const nav = [
   { label: 'Publications', href: '/#publications', keep: true },
   { label: 'Experience', href: '/#experience' },
   { label: 'News', href: '/#news' },
+  { label: 'CV', href: '/cv/' },
   { label: 'Contact', href: '/#contact', keep: true },
 ];
 ---
@@ -55,6 +56,7 @@ const nav = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Summary for AI assistants" />
+    <link rel="alternate" type="text/markdown" href="/cv.md" title="CV (Markdown)" />
     {me.map((href) => <link rel="me" href={href} />)}
     {counter && <script is:inline data-goatcounter={counter} async src="//gc.zgo.at/count.js"></script>}
   </head>
@@ -66,7 +68,7 @@ const nav = [
         <a class="brand" href="/">{name}</a>
         <ul>
           {nav.map((item) => (
-            <li data-keep={item.keep ? '' : undefined}><a href={item.href} aria-current={current === 'publications' && item.label === 'Publications' ? 'page' : undefined}>{item.label}</a></li>
+            <li data-keep={item.keep ? '' : undefined}><a href={item.href} aria-current={(current === 'publications' && item.label === 'Publications') || (current === 'cv' && item.label === 'CV') ? 'page' : undefined}>{item.label}</a></li>
           ))}
         </ul>
       </nav>

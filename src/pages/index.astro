@@ -16,6 +16,7 @@ import { collectIssues, enforce } from '../lib/validate';
 import { profileGraph } from '../lib/seo';
 import { headshot } from '../lib/media';
 import { getPapers, hasEqualContribution } from '../lib/papers';
+import { loadCv } from '../lib/cv';
 
 const profileEntry = await getEntry('profile', 'me');
 if (!profileEntry) throw new Error('src/data/profile.yaml must start with a "me:" entry.');
@@ -24,17 +25,18 @@ const papers = await getPapers();
 const news = await getCollection('news');
 
 // Staging lists these on the page; production refuses to build until they are fixed.
-const issues = collectIssues({ profile, papers, news });
+const site = Astro.site ?? new URL(Astro.url.origin);
+const { cv, data: cvData } = await loadCv(site.href);
+const issues = collectIssues({ profile, papers, news, cv, cvData });
 enforce(issues);
 
 // Selected papers in file order: lead papers are highlights; all of them are listed.
 const selected = papers.filter((p) => p.data.selected);
 const highlights = selected.filter((p) => p.data.emphasis === 'lead');
 
-const site = Astro.site ?? new URL(Astro.url.origin);
 const photo = headshot();
 const photoUrl = photo ? new URL((await getImage({ src: photo, width: 400 })).src, site).href : undefined;
-const jsonLd = profileGraph(profile, papers, site, photoUrl, lastUpdated());
+const jsonLd = profileGraph(profile, papers, site, photoUrl, lastUpdated(), cv);
 const me = Object.values(profile.links).filter((v): v is string => Boolean(clean(v)));
 ---
 <Base

@@ -1,0 +1,43 @@
+% The layout of Gabriele Serussi's CV PDF (the same as Prof. Chaim Baskin's CV).
+% The CV itself is generated from src/data/cv.yaml: run `npm run cv`, which writes cv/cv.tex and
+% public/cv.pdf. Edit this file only to change the layout, never the content.
+% The phone number is added only to the PDF, from cv/phone.local (not committed).
+% A tagged PDF: a screen reader gets the reading order, the headings, the links and the language.
+% Keep \DocumentMetadata as the first command, and keep the heading tags in \cvsection and \cvsub.
+\DocumentMetadata{lang=en-US, pdfversion=1.7, testphase=phase-II}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=0.72in,right=0.72in,top=0.62in,bottom=0.68in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=magenta,linkcolor=black,pdftitle={Gabriele Serussi - Curriculum Vitae},pdfauthor={Gabriele Serussi}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\sloppy
+
+% --- layout pieces (the same as in Prof. Baskin's CV) ---------------------------
+% keep a heading with what follows it
+\makeatletter\@beginparpenalty=10000\makeatother
+\newif\ifcvhead % true right after a heading: no page break may follow it
+\newcommand{\cvkeep}[1]{\par\ifcvhead\else\vskip 0pt plus #1\baselineskip\penalty-300\vskip 0pt plus -#1\baselineskip\fi\global\cvheadfalse}
+\newcommand{\cvsection}[1]{\global\cvheadfalse\cvkeep{8}\vspace{9pt}{\tagpdfsetup{paratag=H2}\bfseries\MakeUppercase{#1}\par}\nobreak\vspace{2.5pt}\tagmcbegin{artifact}\hrule\tagmcend\nobreak\vspace{6pt}\global\cvheadtrue}
+\newcommand{\cvgap}{\par\vspace{7pt}}
+\newcommand{\cvsub}[1]{\cvkeep{5}\vspace{5pt}{\tagpdfsetup{paratag=H3}\hspace*{1.5em}\underline{#1}\par}\nobreak\vspace{1pt}\global\cvheadtrue}
+\newenvironment{cvblock}{\global\cvheadfalse\begin{list}{}{\leftmargin=1.5em\rightmargin=0pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}\item[]}{\end{list}}
+% degree line: bold title, italic dates
+\newcommand{\cvdegree}[2]{\textbf{#1}\hfill\textit{#2}\par}
+% position: bold title + dates, then italic unit + italic place
+\newcommand{\cvjob}[4]{\cvkeep{4}\begin{cvblock}\textbf{#1}\hfill #2\par\textit{#3}\hfill\textit{#4}\end{cvblock}\nobreak}
+\newenvironment{cvbullets}{\global\cvheadfalse\begin{list}{$\cdot$}{\leftmargin=3.2em\labelwidth=0.8em\labelsep=0.6em\topsep=2pt\partopsep=0pt\parsep=0pt\itemsep=0pt}}{\end{list}}
+% rows with a fixed-width label (year or period) and text; breaks across pages
+\newcommand{\cvrowlabel}[1]{#1\hfil}
+\newenvironment{cvrows}[1]{\global\cvheadfalse\begin{list}{}{\labelwidth=#1\labelsep=1.2em\leftmargin=\dimexpr1.5em+#1+1.2em\relax\topsep=1pt\partopsep=0pt\parsep=0pt\itemsep=1.5pt\let\makelabel\cvrowlabel}}{\end{list}}
+% numbered publication list; the argument is the label prefix (C, W, P ...)
+% A plain list rather than enumitem's enumerate: LaTeX's tagging code (phase-II, 2025 on) replaces enumerate and rejects enumitem's keys.
+\newcounter{cvpub}
+\newenvironment{cvpubs}[1]{\global\cvheadfalse\begin{list}{#1\arabic{cvpub}}{\usecounter{cvpub}\labelwidth=2.4em\leftmargin=3.5em\labelsep=0.8em\topsep=4pt\partopsep=0pt\parsep=0pt\itemsep=3.2pt\def\makelabel##1{\hfill##1}}}{\end{list}}
+% equal contribution, as marked on gabrieleserussi.github.io
+\newcommand{\eq}{$^{*}$}

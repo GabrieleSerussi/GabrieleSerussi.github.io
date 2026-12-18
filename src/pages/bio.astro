@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import { clean, xHandle } from '../lib/site';
 import { headshot } from '../lib/media';
 import { bioGraph } from '../lib/seo';
+import { loadCv } from '../lib/cv';
 
 // Third-person bios for talk introductions, programs and press. They are also the text an AI
 // assistant can quote as is, so they name the person, the topics and the place in full.
@@ -17,6 +18,7 @@ const bio = profile.bio;
 if (!bio) throw new Error('src/data/profile.yaml needs a "bio" with "short" and "long" to build /bio/.');
 
 const site = Astro.site ?? new URL(Astro.url.origin);
+const { cv } = await loadCv(site.href);
 const photo = headshot();
 const photoUrl = photo ? new URL((await getImage({ src: photo, width: 400 })).src, site).href : undefined;
 const me = Object.values(profile.links).filter((v): v is string => Boolean(clean(v)));
@@ -26,7 +28,7 @@ const paragraphs = bio.long.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean
   title={`Bio | ${profile.name}`}
   description={bio.short.length <= 160 ? bio.short : `${bio.short.slice(0, 157).replace(/\s+\S*$/, '')}...`}
   name={profile.name}
-  jsonLd={bioGraph(profile, site, photoUrl)}
+  jsonLd={bioGraph(profile, site, photoUrl, cv)}
   goatcounter={profile.goatcounter}
   me={me}
   twitter={xHandle(profile.links.x)}

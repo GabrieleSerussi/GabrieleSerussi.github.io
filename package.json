@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "release": "SITE_STAGE=production astro build",
-    "check:media": "node scripts/check-media.mjs"
+    "check:media": "node scripts/check-media.mjs",
+    "cv": "sh scripts/build-cv.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

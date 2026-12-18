@@ -1,0 +1,112 @@
+# The CV. One source for every version of it:
+#   /cv/        the page (src/pages/cv.astro)
+#   /cv.md      Markdown, for AI assistants (src/pages/cv.md.ts)
+#   /cv.json    JSON Resume, for tools that read CVs (src/pages/cv.json.ts)
+#   /cv.pdf     the PDF: run `npm run cv` after any change here (needs TeX Live 2023 or later)
+# Papers come from papers.yaml by themselves, grouped by type, newest first. The build stops if the
+# PDF is older than this file, so the four versions never disagree.
+#
+# Sources: education and the M.Sc. and B.Sc. details from Gabriele's earlier CV (2026); the rest from
+# profile.yaml, papers.yaml and the papers themselves. No address, phone or location (his choice).
+# [label](/research/<id>/) makes a link to a paper's page; it is italic in the PDF.
+cv:
+  # The header: every address here is public on the CV.
+  emails: [serussig@post.bgu.ac.il, serussigabriele@gmail.com]
+  # Keys of profile.yaml's links, in this order; "homepage" is the site itself.
+  header_links: [homepage, scholar, linkedin, github, orcid]
+
+  education:
+    - degree: Ph.D.
+      field: Electrical and Computer Engineering
+      institution: Ben-Gurion University of the Negev
+      url: https://www.bgu.ac.il/en/
+      place: Israel
+      lab: INSIGHT Lab
+      lab_url: https://insight.bgu.ac.il/
+      start: 2024
+      research_area: >-
+        Efficient world models: long-video understanding, real-time video generation, video
+        retrieval and robotics.
+      supervisors: [Prof. Chaim Baskin]
+    - degree: M.Sc.
+      field: Computer Science
+      institution: Technion – Israel Institute of Technology
+      url: https://www.technion.ac.il/en/
+      place: Israel
+      lab: VISTA Lab
+      start: 2021
+      end: 2024
+      thesis: Drone localization from the drone's own sound.
+      supervisors: [Prof. Alex Bronstein, Prof. Chaim Baskin]
+      gpa: "94"
+    - degree: B.Sc.
+      field: Computer Engineering
+      institution: Sapienza University of Rome
+      url: https://www.uniroma1.it/en
+      place: Italy
+      start: 2018
+      end: 2021
+      honors: [Summa cum laude, Ranked second in the graduating class]
+
+  # Newest first. The homepage's timeline (profile.yaml) has the short version of these.
+  experience:
+    - role: Research Intern
+      org: Decart
+      org_note: acquired by Amazon
+      unit: Fundamental Research team
+      url: https://decart.ai
+      start: 2026
+      end: 2026
+      supervisors: [Prof. Chaim Baskin]
+      points:
+        - Researched autoregressive video generators for real-time world models that run over long horizons.
+        - Worked on compact memory for these generators, so that long generated videos stay stable.
+        - >-
+          Co-authored [Recover, Then Reinforce](/research/rtr/), a two-stage post-training framework
+          for distilled real-time video world models; on the Lucy world model it cuts trajectory error
+          in long interactions by up to 73.6%.
+    - role: Research Intern
+      org: Bosch Center for Artificial Intelligence
+      url: https://www.bosch-ai.com/
+      start: 2024
+      end: 2026
+      supervisors: [Prof. Chaim Baskin, Dotan Di Castro]
+      points:
+        - >-
+          Developed [PREGEN](/research/pregen/) (co-first author), a composed video retrieval method
+          that finds a video from a reference clip and a text edit by reading a frozen
+          vision-language model's hidden states with a lightweight encoder, with no fine-tuning of
+          the large model. It raised Recall@1 on WebVid-CoVR by 27.23 points over the previous best.
+        - >-
+          Extended multimodal LLMs to FMCW radar, fusing scarce radar data with abundant camera data
+          for 3D object detection and segmentation in autonomous driving.
+
+  # Each grant is one of profile.yaml's grants (same title); this adds the PI and Gabriele's role.
+  grants:
+    - title: Adversarial Evaluation and Hardening of Generative AI Trustworthiness
+      pi: Prof. Chaim Baskin
+      role: >-
+        Won in a competitive national call. Helped shape the research plan and aims, wrote major
+        sections of the proposal, and now work on the project.
+
+  # Papers listed as "accepted to" until the conference has taken place.
+  accepted: [vedje, himu]
+  # One extra line after a paper's venue, in italics. "presentation" in papers.yaml is added by itself.
+  paper_notes:
+    herbench: Part of the lmms-eval toolkit.
+
+  # Workshop versions, newest first: a paper from papers.yaml, or a full entry for one that has no page.
+  workshops:
+    - paper: himu
+      venue: What is Next in Multimodal Foundation Models? (MMFM5) Workshop at CVPR
+      year: 2026
+    - paper: vedje
+      venue: ICML Workshop on Resource-Adaptive Foundation Model Inference (AdaptFM)
+      year: 2026
+    - title: "BankCodec: Compact Memory Banks for Multi-Turn Novel View Synthesis"
+      authors: [Gabriele Serussi, Chaim Baskin]
+      venue: From Frames to Stories (F2S) Workshop at ICML
+      year: 2026
+    - paper: ears
+      venue: ICML AI for Science Workshop
+      year: 2024

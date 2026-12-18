@@ -55,6 +55,7 @@ export function quickFacts(profile: Profile, base: string): string[] {
     `- Research topics: ${profile.knows_about.map(topicName).join(', ')}`,
     `- Homepage: ${base}`,
     ...(profile.bio ? [`- Bio for introductions: ${new URL('/bio/', base).href}`] : []),
+    `- CV: ${new URL('/cv/', base).href} (also as Markdown: ${new URL('/cv.md', base).href}, JSON Resume: ${new URL('/cv.json', base).href}, PDF: ${new URL('/cv.pdf', base).href})`,
     ...(profile.email ? [`- Email: ${profile.email}`] : []),
   ];
 }

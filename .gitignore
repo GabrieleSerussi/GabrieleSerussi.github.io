@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# The phone number for the CV PDF only (see scripts/build-cv.sh). Never commit it.
+cv/phone.local

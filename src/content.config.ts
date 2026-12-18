@@ -144,4 +144,62 @@ const profile = defineCollection({
   }),
 });
 
-export const collections = { papers, news, profile };
+// The CV: /cv/, /cv.md, /cv.json and the PDF are all built from this (see src/lib/cv.ts).
+const cv = defineCollection({
+  loader: file('src/data/cv.yaml'),
+  schema: z.object({
+    emails: z.array(z.string()).min(1),
+    header_links: z.array(z.string()).default([]),
+    education: z.array(
+      z.object({
+        degree: z.string(),
+        field: z.string(),
+        institution: z.string(),
+        url: z.string().url().optional(),
+        place: z.string().optional(),
+        lab: z.string().optional(),
+        lab_url: z.string().url().optional(),
+        start: z.number().int(),
+        // No end: in progress.
+        end: z.number().int().optional(),
+        research_area: z.string().optional(),
+        thesis: z.string().optional(),
+        supervisors: z.array(z.string()).default([]),
+        gpa: z.string().optional(),
+        honors: z.array(z.string()).default([]),
+      }),
+    ),
+    experience: z.array(
+      z.object({
+        role: z.string(),
+        org: z.string(),
+        org_note: z.string().optional(),
+        unit: z.string().optional(),
+        url: z.string().url().optional(),
+        start: z.number().int(),
+        end: z.number().int().optional(),
+        supervisors: z.array(z.string()).default([]),
+        points: z.array(z.string()).default([]),
+      }),
+    ),
+    grants: z.array(z.object({ title: z.string(), pi: z.string().optional(), role: z.string().optional() })).default([]),
+    accepted: z.array(z.string()).default([]),
+    paper_notes: z.record(z.string(), z.string()).default({}),
+    workshops: z
+      .array(
+        z.union([
+          z.object({ paper: z.string(), venue: z.string(), year: z.number().int() }),
+          z.object({
+            title: z.string(),
+            authors: z.array(z.string()).min(1),
+            venue: z.string(),
+            year: z.number().int(),
+            links: z.record(z.string(), z.string()).default({}),
+          }),
+        ]),
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { papers, news, profile, cv };

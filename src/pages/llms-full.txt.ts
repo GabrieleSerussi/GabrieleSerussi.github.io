@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 import { getCollection, getEntry } from 'astro:content';
 import { PROFILE_LINKS, clean, stripMd } from '../lib/site';
 import { getPapers, paperLinks, paperPath, venueLine } from '../lib/papers';
-import { grantLines, profileProse, quickFacts, timelineLines, topicName } from '../lib/profileText';
+import { profileProse, quickFacts, topicName } from '../lib/profileText';
+import { cvMarkdownSections, loadCv } from '../lib/cv';
 
 // Everything on the site as one plain-text file for AI assistants: the profile, every paper
 // with its authors, venue, result, links and BibTeX, and the recent news.
@@ -11,6 +12,10 @@ export const GET: APIRoute = async ({ site }) => {
   if (!profile) throw new Error('src/data/profile.yaml must start with a "me:" entry.');
   const base = site?.href ?? 'https://gabrieleserussi.github.io/';
   const papers = await getPapers();
+  const { cv } = await loadCv(base);
+  // Education, experience and grants from the CV; its publications are the detailed list below.
+  const cvSections = cvMarkdownSections(cv, base);
+  const cvDetail = cvSections.slice(0, cvSections.indexOf('## Publications'));
   const news = (await getCollection('news'))
     .map((n) => n.data)
     .sort((a, b) => b.date.getTime() - a.date.getTime());
@@ -53,11 +58,9 @@ export const GET: APIRoute = async ({ site }) => {
     profileProse(profile, papers, base),
     '',
     ...(profile.open_to ? [profile.open_to, ''] : []),
-    '## Experience and education',
+    `CV: ${new URL('/cv/', base).href} (Markdown: ${new URL('/cv.md', base).href}, JSON Resume: ${new URL('/cv.json', base).href}, PDF: ${new URL('/cv.pdf', base).href})`,
     '',
-    ...timelineLines(profile, base),
-    '',
-    ...(profile.grants.length > 0 ? ['## Grants and awards', '', ...grantLines(profile), ''] : []),
+    ...cvDetail,
     '## Research interests',
     '',
     profile.knows_about.map(topicName).join(', '),

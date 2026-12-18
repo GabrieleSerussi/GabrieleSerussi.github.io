@@ -1,0 +1,135 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { clean, lastUpdated, track, xHandle } from '../lib/site';
+import { headshot } from '../lib/media';
+import { formatAuthors } from '../lib/papers';
+import { CV_PDF, cvHtml, educationLines, venueSentence, jobSupervisors, jobUnit, loadCv } from '../lib/cv';
+import { cvGraph } from '../lib/seo';
+
+// The CV as a page: the same content as the PDF, /cv.md and /cv.json, all built from
+// src/data/cv.yaml (see src/lib/cv.ts). The phone number is in the PDF only.
+const site = Astro.site ?? new URL(Astro.url.origin);
+const { cv, profile } = await loadCv(site.href);
+const photo = headshot();
+const photoUrl = photo ? new URL((await getImage({ src: photo, width: 400 })).src, site).href : undefined;
+const me = Object.values(profile.links).filter((v): v is string => Boolean(clean(v)));
+const updated = lastUpdated();
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const description = `Curriculum vitae of ${cv.name}: education, research experience, grants and publications.`;
+const pdfName = `${cv.name.replace(/\s+/g, '_')}_CV.pdf`;
+---
+<Base
+  title={`CV | ${cv.name}`}
+  description={description}
+  name={cv.name}
+  jsonLd={cvGraph(profile, cv, site, photoUrl, updated)}
+  goatcounter={profile.goatcounter}
+  me={me}
+  twitter={xHandle(profile.links.x)}
+  current="cv"
+>
+  <Fragment slot="head">
+    <link rel="alternate" type="text/markdown" href="/cv.md" title={`CV of ${cv.name} (Markdown)`} />
+    <link rel="alternate" type="application/json" href="/cv.json" title={`CV of ${cv.name} (JSON Resume)`} />
+    <link rel="alternate" type="application/pdf" href={CV_PDF} title={`CV of ${cv.name} (PDF)`} />
+  </Fragment>
+  <main id="main" class="paper-page cv-page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">{cv.name}</a>
+    </nav>
+    <h1 class="paper-page-title">Curriculum vitae</h1>
+    <p class="paper-note">Last updated <time datetime={updated.toISOString().slice(0, 10)}>{day.format(updated)}</time>.</p>
+
+    <ul class="pills cv-formats" aria-label="Other formats">
+      <li><a class="pill pill--solid" href={CV_PDF} download={pdfName} data-goatcounter-click={track('cv', 'pdf')}>Download PDF</a></li>
+      <li><a class="pill" href="/cv.md" data-goatcounter-click={track('cv', 'markdown')}>Markdown</a></li>
+      <li><a class="pill" href="/cv.json" data-goatcounter-click={track('cv', 'json')}>JSON Resume</a></li>
+    </ul>
+
+    <dl class="cv-contact">
+      <dt>Email</dt>
+      <dd>{cv.emails.map((e, i) => <>{i > 0 && ', '}<a href={`mailto:${e}`}>{e}</a></>)}</dd>
+      {cv.links.map((l) => (
+        <>
+          <dt>{l.label}</dt>
+          <dd><a href={l.href} rel={l.key === 'homepage' ? undefined : 'me'}>{l.display}</a></dd>
+        </>
+      ))}
+    </dl>
+
+    <section class="paper-section" aria-labelledby="cv-education">
+      <h2 id="cv-education">Education</h2>
+      <ul class="cv-list">
+        {cv.education.map((e) => (
+          <li>
+            <h3 class="cv-head"><span>{e.title}</span><span class="cv-when">{e.when}</span></h3>
+            <p class="cv-org">{e.url ? <a href={e.url}>{e.institution}</a> : e.institution}{e.place && `, ${e.place}`}.{e.lab && <> {e.lab_url ? <a href={e.lab_url}>{e.lab}</a> : e.lab}.</>}</p>
+            {educationLines(e).slice(1).map((line) => <p class="cv-line">{line}</p>)}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="paper-section" aria-labelledby="cv-experience">
+      <h2 id="cv-experience">Professional experience</h2>
+      <ul class="cv-list">
+        {cv.experience.map((j) => (
+          <li>
+            <h3 class="cv-head"><span>{j.role}</span><span class="cv-when">{j.when}</span></h3>
+            <p class="cv-org">{j.url ? <a href={j.url}>{j.org}</a> : j.org}{jobUnit(j).slice(j.org.length)}</p>
+            {jobSupervisors(j) && <p class="cv-line">{jobSupervisors(j)}</p>}
+            {j.points.length > 0 && (
+              <ul class="cv-points">
+                {j.points.map((p) => <li set:html={cvHtml(p)} />)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {cv.grants.length > 0 && (
+      <section class="paper-section" aria-labelledby="cv-grants">
+        <h2 id="cv-grants">Research grants</h2>
+        <ul class="cv-list">
+          {cv.grants.map((g) => (
+            <li>
+              <h3 class="cv-head"><span>{g.title}</span><span class="cv-when">{g.when}</span></h3>
+              <p class="cv-line">{[`${g.funder}.`, g.pi && `PI: ${g.pi}.`, g.role].filter(Boolean).join(' ')}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="paper-section" aria-labelledby="cv-publications">
+      <h2 id="cv-publications">Publications</h2>
+      {cv.equalContribution && <p class="paper-note">* Equal contribution.</p>}
+      {cv.publications.map((g) => (
+        <section class="cv-pubs" aria-labelledby={`cv-${g.key}`}>
+          <h3 id={`cv-${g.key}`}>{g.heading}</h3>
+          <ol class="cv-publist">
+            {g.items.map((p) => (
+              <li id={`cv-${p.label.toLowerCase()}`}>
+                <span class="cv-label">{p.label}</span>
+                <div>
+                  <p class="cv-authors" set:html={formatAuthors(p.authors, cv.name)} />
+                  <p class="cv-title">{p.page ? <a href={p.page}>{p.title}</a> : p.title}</p>
+                  <p class="cv-venue">{venueSentence(p.venue)}.{p.note && <> <em>{p.note}</em></>}</p>
+                  {p.links.length > 0 && (
+                    <p class="cv-links">
+                      {p.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}<span class="visually-hidden">: {p.title}</span></a></>)}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </section>
+  </main>
+  <Footer profile={profile} />
+</Base>

@@ -15,7 +15,8 @@ interface Props {
 const { profile } = Astro.props;
 const photo = headshot();
 const email = clean(profile.email);
-const cv = profile.cv && hasPublicFile(profile.cv) ? profile.cv : undefined;
+// The CV pill opens the CV page, which offers the PDF.
+const cv = profile.cv && hasPublicFile(profile.cv) ? '/cv/' : undefined;
 const initials = profile.name
   .split(/\s+/)
   .map((part) => part.charAt(0))

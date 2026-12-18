@@ -2,6 +2,7 @@ import type { CollectionEntry } from 'astro:content';
 import { IS_PRODUCTION, findTodos, hasPublicFile } from './site';
 import { findLogo, findMark, findTeaser, headshot } from './media';
 import { isAuthor } from './papers';
+import { CV_TEX, pdfIsCurrent, type Cv, type CvData } from './cv';
 
 export type Issue = { where: string; message: string };
 
@@ -9,10 +10,12 @@ type Input = {
   profile: CollectionEntry<'profile'>['data'];
   papers: CollectionEntry<'papers'>[];
   news: CollectionEntry<'news'>[];
+  cv?: Cv;
+  cvData?: CvData;
 };
 
 /** Everything that must be true before launch. Staging lists these; production refuses to build. */
-export function collectIssues({ profile, papers, news }: Input): Issue[] {
+export function collectIssues({ profile, papers, news, cv, cvData }: Input): Issue[] {
   const issues: Issue[] = [];
   const add = (where: string, message: string): void => {
     issues.push({ where, message });
@@ -57,6 +60,23 @@ export function collectIssues({ profile, papers, news }: Input): Issue[] {
   }
 
   for (const item of news) todos(`news.yaml, ${item.id}`, item.data);
+
+  // The CV: every paper it names exists, and the PDF was typeset from the current data.
+  if (cvData && cv) {
+    todos('cv.yaml', cvData);
+    const named = [
+      ...cvData.accepted,
+      ...Object.keys(cvData.paper_notes),
+      ...cvData.workshops.flatMap((w) => ('paper' in w ? [w.paper] : [])),
+    ];
+    for (const id of named) if (!ids.has(id)) add('cv.yaml', `"${id}" isn't in papers.yaml`);
+    for (const g of cvData.grants) {
+      if (!profile.grants.some((x) => x.title === g.title)) add('cv.yaml', `grant "${g.title}" isn't one of profile.yaml's grants`);
+    }
+    if (!pdfIsCurrent(cv)) {
+      add('public/cv.pdf', `the CV PDF is older than the data: run \`npm run cv\` and commit ${CV_TEX} and public/cv.pdf`);
+    }
+  }
 
   return issues;
 }

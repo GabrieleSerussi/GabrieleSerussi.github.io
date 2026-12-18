@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { clean } from './site';
 import { paperPath, paperYear, plainAuthor, type Paper } from './papers';
+import { CV_PDF, cvPersonFacts, type Cv } from './cv';
 
 type Profile = CollectionEntry<'profile'>['data'];
 type Affiliation = Profile['affiliations'][number];
@@ -20,7 +21,7 @@ const organization = (a: Affiliation, type: string) => ({
  * research group, the topics (tied to Wikipedia), the ORCID iD and the profiles.
  * Shared by the homepage and /bio/, so both describe the same entity (#person).
  */
-export function personNode(profile: Profile, site: URL, image?: string) {
+export function personNode(profile: Profile, site: URL, image?: string, cv?: Cv) {
   const personId = new URL('#person', site).href;
   const universities = profile.affiliations.filter((a) => a.kind === 'university');
   const company = profile.affiliations.find((a) => a.kind === 'company');
@@ -28,6 +29,12 @@ export function personNode(profile: Profile, site: URL, image?: string) {
   const alumni = [profile.alumni_of ?? []].flat().filter((name) => clean(name));
   const orcid = clean(profile.links.orcid)?.match(/orcid\.org\/([\dX-]+)/)?.[1];
   const [givenName, ...rest] = profile.name.split(' ');
+  // With the CV: degrees as credentials, past universities and companies as dated roles, honours.
+  const facts = cv ? cvPersonFacts(cv) : undefined;
+  const awards = [
+    ...profile.grants.map((g) => `${g.title}, ${g.funder} research grant (${g.when})`),
+    ...(facts?.honors ?? []),
+  ];
 
   return {
     '@type': 'Person',
@@ -55,11 +62,17 @@ export function personNode(profile: Profile, site: URL, image?: string) {
         }
       : {}),
     ...(profile.occupation ? { hasOccupation: { '@type': 'Occupation', name: profile.occupation } } : {}),
-    ...(alumni.length > 0 ? { alumniOf: alumni.map((name) => ({ '@type': 'CollegeOrUniversity', name })) } : {}),
+    ...(facts && facts.alumniOf.length > 0
+      ? { alumniOf: facts.alumniOf }
+      : alumni.length > 0
+        ? { alumniOf: alumni.map((name) => ({ '@type': 'CollegeOrUniversity', name })) }
+        : {}),
+    ...(facts && facts.hasCredential.length > 0 ? { hasCredential: facts.hasCredential } : {}),
     ...(profile.knows_about.length > 0 ? { knowsAbout: profile.knows_about.map(topic) } : {}),
-    ...(profile.grants.length > 0 ? { award: profile.grants.map((g) => `${g.title}, ${g.funder} research grant (${g.when})`) } : {}),
+    ...(awards.length > 0 ? { award: awards } : {}),
     ...(orcid ? { identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: orcid } } : {}),
     sameAs: Object.values(profile.links).filter((v) => clean(v)),
+    ...(cv ? { subjectOf: { '@type': 'DigitalDocument', name: `CV of ${profile.name}`, url: new URL('/cv/', site).href, encoding: { '@type': 'MediaObject', contentUrl: new URL(CV_PDF, site).href, encodingFormat: 'application/pdf' } } } : {}),
   };
 }
 
@@ -68,9 +81,9 @@ export function personNode(profile: Profile, site: URL, image?: string) {
  * Search engines use it for the knowledge panel; AI assistants use it to tie the name, the
  * affiliations, the profiles and the papers together.
  */
-export function profileGraph(profile: Profile, papers: Paper[], site: URL, image?: string, updated?: Date) {
+export function profileGraph(profile: Profile, papers: Paper[], site: URL, image?: string, updated?: Date, cv?: Cv) {
   const personId = new URL('#person', site).href;
-  const person = personNode(profile, site, image);
+  const person = personNode(profile, site, image, cv);
 
   const articles = papers.map((p) => articleNode(p, profile, site));
 
@@ -150,7 +163,7 @@ export function paperGraph(p: Paper, profile: Profile, site: URL, image?: string
 }
 
 /** schema.org graph for /bio/: an AboutPage whose main entity is the same person as the homepage. */
-export function bioGraph(profile: Profile, site: URL, image?: string) {
+export function bioGraph(profile: Profile, site: URL, image?: string, cv?: Cv) {
   const page = new URL('/bio/', site).href;
   return {
     '@context': 'https://schema.org',
@@ -165,7 +178,36 @@ export function bioGraph(profile: Profile, site: URL, image?: string) {
         ...(profile.bio ? { description: profile.bio.short } : {}),
       },
       { '@type': 'WebSite', '@id': new URL('#website', site).href, url: site.href, name: profile.name, inLanguage: 'en' },
-      personNode(profile, site, image),
+      personNode(profile, site, image, cv),
+    ],
+  };
+}
+
+/** schema.org graph for /cv/: a ProfilePage about the same person, with the CV's facts. */
+export function cvGraph(profile: Profile, cv: Cv, site: URL, image?: string, updated?: Date) {
+  const page = new URL('/cv/', site).href;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': page,
+        url: page,
+        name: `CV of ${profile.name}`,
+        description: `Curriculum vitae of ${profile.name}: education, research experience, grants and publications.`,
+        isPartOf: { '@id': new URL('#website', site).href },
+        mainEntity: { '@id': new URL('#person', site).href },
+        ...(updated ? { dateModified: updated.toISOString() } : {}),
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: profile.name, item: site.href },
+            { '@type': 'ListItem', position: 2, name: 'CV', item: page },
+          ],
+        },
+      },
+      { '@type': 'WebSite', '@id': new URL('#website', site).href, url: site.href, name: profile.name, inLanguage: 'en' },
+      personNode(profile, site, image, cv),
     ],
   };
 }

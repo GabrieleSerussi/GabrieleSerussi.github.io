@@ -1,0 +1,125 @@
+% The layout of Gabriele Serussi's CV PDF (the same as Prof. Chaim Baskin's CV).
+% The CV itself is generated from src/data/cv.yaml: run `npm run cv`, which writes cv/cv.tex and
+% public/cv.pdf. Edit this file only to change the layout, never the content.
+% The phone number is added only to the PDF, from cv/phone.local (not committed).
+% A tagged PDF: a screen reader gets the reading order, the headings, the links and the language.
+% Keep \DocumentMetadata as the first command, and keep the heading tags in \cvsection and \cvsub.
+\DocumentMetadata{lang=en-US, pdfversion=1.7, testphase=phase-II}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=0.72in,right=0.72in,top=0.62in,bottom=0.68in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=magenta,linkcolor=black,pdftitle={Gabriele Serussi - Curriculum Vitae},pdfauthor={Gabriele Serussi}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\sloppy
+
+% --- layout pieces (the same as in Prof. Baskin's CV) ---------------------------
+% keep a heading with what follows it
+\makeatletter\@beginparpenalty=10000\makeatother
+\newif\ifcvhead % true right after a heading: no page break may follow it
+\newcommand{\cvkeep}[1]{\par\ifcvhead\else\vskip 0pt plus #1\baselineskip\penalty-300\vskip 0pt plus -#1\baselineskip\fi\global\cvheadfalse}
+\newcommand{\cvsection}[1]{\global\cvheadfalse\cvkeep{8}\vspace{9pt}{\tagpdfsetup{paratag=H2}\bfseries\MakeUppercase{#1}\par}\nobreak\vspace{2.5pt}\tagmcbegin{artifact}\hrule\tagmcend\nobreak\vspace{6pt}\global\cvheadtrue}
+\newcommand{\cvgap}{\par\vspace{7pt}}
+\newcommand{\cvsub}[1]{\cvkeep{5}\vspace{5pt}{\tagpdfsetup{paratag=H3}\hspace*{1.5em}\underline{#1}\par}\nobreak\vspace{1pt}\global\cvheadtrue}
+\newenvironment{cvblock}{\global\cvheadfalse\begin{list}{}{\leftmargin=1.5em\rightmargin=0pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}\item[]}{\end{list}}
+% degree line: bold title, italic dates
+\newcommand{\cvdegree}[2]{\textbf{#1}\hfill\textit{#2}\par}
+% position: bold title + dates, then italic unit + italic place
+\newcommand{\cvjob}[4]{\cvkeep{4}\begin{cvblock}\textbf{#1}\hfill #2\par\textit{#3}\hfill\textit{#4}\end{cvblock}\nobreak}
+\newenvironment{cvbullets}{\global\cvheadfalse\begin{list}{$\cdot$}{\leftmargin=3.2em\labelwidth=0.8em\labelsep=0.6em\topsep=2pt\partopsep=0pt\parsep=0pt\itemsep=0pt}}{\end{list}}
+% rows with a fixed-width label (year or period) and text; breaks across pages
+\newcommand{\cvrowlabel}[1]{#1\hfil}
+\newenvironment{cvrows}[1]{\global\cvheadfalse\begin{list}{}{\labelwidth=#1\labelsep=1.2em\leftmargin=\dimexpr1.5em+#1+1.2em\relax\topsep=1pt\partopsep=0pt\parsep=0pt\itemsep=1.5pt\let\makelabel\cvrowlabel}}{\end{list}}
+% numbered publication list; the argument is the label prefix (C, W, P ...)
+% A plain list rather than enumitem's enumerate: LaTeX's tagging code (phase-II, 2025 on) replaces enumerate and rejects enumitem's keys.
+\newcounter{cvpub}
+\newenvironment{cvpubs}[1]{\global\cvheadfalse\begin{list}{#1\arabic{cvpub}}{\usecounter{cvpub}\labelwidth=2.4em\leftmargin=3.5em\labelsep=0.8em\topsep=4pt\partopsep=0pt\parsep=0pt\itemsep=3.2pt\def\makelabel##1{\hfill##1}}}{\end{list}}
+% equal contribution, as marked on gabrieleserussi.github.io
+\newcommand{\eq}{$^{*}$}
+
+\begin{document}
+
+\begin{center}\tagpdfsetup{paratag=H1}{\LARGE\bfseries GABRIELE SERUSSI}\end{center}
+\vspace{2pt}
+\textbf{Email:} serussig@post.bgu.ac.il, serussigabriele@gmail.com.\\
+\textbf{Homepage:} \url{https://gabrieleserussi.github.io/}\\
+\textbf{Google Scholar:} \url{https://scholar.google.com/citations?user=GJ19YUEAAAAJ}\\
+\textbf{LinkedIn:} \url{https://www.linkedin.com/in/gabriele-serussi}\\
+\textbf{GitHub:} \url{https://github.com/GabrieleSerussi}\\
+\textbf{ORCID:} 0009-0001-4280-4918.
+
+\cvsection{Education}
+\begin{cvblock}
+\cvdegree{Ph.D.\ in Electrical and Computer Engineering}{2024 - Present}
+Ben-Gurion University of the Negev, Israel. INSIGHT Lab.\\
+Research area: Efficient world models: long-video understanding, real-time video generation, video retrieval and robotics.\\
+Supervisor: Prof.\ Chaim Baskin.
+\end{cvblock}
+\cvgap
+\begin{cvblock}
+\cvdegree{M.Sc.\ in Computer Science}{2021 - 2024}
+Technion – Israel Institute of Technology, Israel. VISTA Lab.\\
+Thesis: Drone localization from the drone's own sound.\\
+Supervisors: Prof.\ Alex Bronstein and Prof.\ Chaim Baskin.\\
+GPA: 94.
+\end{cvblock}
+\cvgap
+\begin{cvblock}
+\cvdegree{B.Sc.\ in Computer Engineering}{2018 - 2021}
+Sapienza University of Rome, Italy.\\
+Summa cum laude. Ranked second in the graduating class.
+\end{cvblock}
+
+\cvsection{Professional Experience}
+\cvjob{Research Intern}{2026}{Decart (acquired by Amazon), Fundamental Research team}{}
+\begin{cvblock}Supervisor: Prof.\ Chaim Baskin.\end{cvblock}
+\begin{cvbullets}
+  \item Researched autoregressive video generators for real-time world models that run over long horizons.
+  \item Worked on compact memory for these generators, so that long generated videos stay stable.
+  \item Co-authored \textit{Recover, Then Reinforce}, a two-stage post-training framework for distilled real-time video world models; on the Lucy world model it cuts trajectory error in long interactions by up to 73.6\%.
+\end{cvbullets}
+\cvgap
+\cvjob{Research Intern}{2024 - 2026}{Bosch Center for Artificial Intelligence}{}
+\begin{cvblock}Supervisors: Prof.\ Chaim Baskin and Dotan Di Castro.\end{cvblock}
+\begin{cvbullets}
+  \item Developed \textit{PREGEN} (co-first author), a composed video retrieval method that finds a video from a reference clip and a text edit by reading a frozen vision-language model's hidden states with a lightweight encoder, with no fine-tuning of the large model. It raised Recall@1 on WebVid-CoVR by 27.23 points over the previous best.
+  \item Extended multimodal LLMs to FMCW radar, fusing scarce radar data with abundant camera data for 3D object detection and segmentation in autonomous driving.
+\end{cvbullets}
+
+\cvsection{Research Grants}
+\begin{cvrows}{5.4em}
+  \item[2026 - 2029] Ministry of Innovation, Science and Technology (Israel): \textit{Adversarial Evaluation and Hardening of Generative AI Trustworthiness}. PI: Prof.\ Chaim Baskin. Won in a competitive national call. Helped shape the research plan and aims, wrote major sections of the proposal, and now work on the project.
+\end{cvrows}
+
+\cvsection{Publications}
+\cvsub{Conference Papers}
+\begin{cvpubs}{C}
+  \item S.~Wagner\eq, G.~Serussi\eq, D.~Ben Ami, T.~Galanti, and C.~Baskin, \textbf{VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval}, accepted to the International Conference on Learning Representations (ICLR), 2027.
+  \item D.~Ben-Ami, G.~Serussi, K.~Cohen, and C.~Baskin, \textbf{HiMu: Hierarchical Multimodal Frame Selection for Long Video Question Answering}, accepted to the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2027.
+  \item D.~Ben-Ami\eq, G.~Serussi\eq, K.~Cohen, and C.~Baskin, \textbf{HERBench: A Benchmark for Multi-Evidence Integration in Video Question Answering}, Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026. \textit{Part of the lmms-eval toolkit.}
+  \item E.~Kosman, G.~Serussi, and C.~Baskin, \textbf{Structured Diffusion Bridges: Inductive Bias for Denoising Diffusion Bridges}, Forty-third International Conference on Machine Learning (ICML), 2026.
+  \item G.~Serussi\eq, T.~Shor\eq, T.~Hirshberg, C.~Baskin, and A.~M.~Bronstein, \textbf{Active propulsion noise shaping for multi-rotor aircraft localization}, 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). \textit{Oral pitch.}
+\end{cvpubs}
+\cvsub{Workshop Papers and Presentations}
+\begin{cvpubs}{W}
+  \item D.~Ben-Ami, G.~Serussi, K.~Cohen, and C.~Baskin, \textbf{HiMu: Hierarchical Multimodal Frame Selection for Long Video Question Answering}, What is Next in Multimodal Foundation Models? (MMFM5) Workshop at CVPR, 2026.
+  \item S.~Wagner\eq, G.~Serussi\eq, D.~Ben Ami, T.~Galanti, and C.~Baskin, \textbf{VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval}, ICML Workshop on Resource-Adaptive Foundation Model Inference (AdaptFM), 2026.
+  \item G.~Serussi and C.~Baskin, \textbf{BankCodec: Compact Memory Banks for Multi-Turn Novel View Synthesis}, From Frames to Stories (F2S) Workshop at ICML, 2026.
+  \item G.~Serussi\eq, T.~Shor\eq, T.~Hirshberg, C.~Baskin, and A.~M.~Bronstein, \textbf{Active propulsion noise shaping for multi-rotor aircraft localization}, ICML AI for Science Workshop, 2024.
+\end{cvpubs}
+\cvsub{Preprints}
+\begin{cvpubs}{P}
+  \item C.~Ke, N.~Vemuri, K.~Gu, G.~Serussi, K.~Aberman, N.~Malali, and C.~Baskin, \textbf{Recover, Then Reinforce: Post-Training Distilled World Models for Long-Horizon Interaction}, arXiv preprint arXiv:2612.09450, 2026.
+  \item G.~Serussi\eq, D.~Vainshtein\eq, J.~Kouchly\eq, D.~Di Castro, and C.~Baskin, \textbf{PREGEN: Uncovering Latent Thoughts in Composed Video Retrieval}, arXiv preprint arXiv:2601.13797, 2026.
+\end{cvpubs}
+\cvgap
+\begin{cvblock}
+\eq\ Equal contribution.
+\end{cvblock}
+
+\end{document}
