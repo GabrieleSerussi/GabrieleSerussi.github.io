@@ -14,9 +14,9 @@ me:
   # Amazon: on 2026-11-23 Amazon announced an agreement to buy the technology behind Decart's
   # optimization stack and bring on its co-founders and research team
   # (aboutamazon.com/news/company-news/amazon-decart-ai-optimization). Gabriele asked on 2026-12-18
-  # for "has been acquired by Amazon"; the intro says Decart "has been acquired by Amazon" in the
-  # same sentence as the internship (2026-12-18, so Decart isn't named twice), the bio keeps
-  # "Decart has been acquired by Amazon." and the timeline shows "(acquired by Amazon)".
+  # for "has been acquired by Amazon". The intro and bio say Decart "has been acquired by Amazon" in
+  # the same sentence as the internship, so Decart isn't named twice (2026-12-18), and the timeline
+  # shows "(acquired by Amazon)".
   intro:
     - >-
       I'm a PhD student at [Ben-Gurion University](https://www.bgu.ac.il/en/) under the
@@ -73,7 +73,7 @@ me:
       INSIGHT Lab, and was previously a Research Intern at Decart and at the Bosch Center for
       Artificial Intelligence.
     long: |-
-      Gabriele Serussi is an AI researcher working on efficient world models: models that understand video, generate it and act on it while spending only the compute they need. He is a PhD student in Electrical and Computer Engineering at Ben-Gurion University of the Negev, advised by Prof. Chaim Baskin in the INSIGHT Lab. He was previously a Research Intern in Decart's Fundamental Research team, where he worked on real-time video generation and on efficient representations for visual AI, including compact memory for stable long-horizon video generation. Decart has been acquired by Amazon. Before that, he was a Research Intern at the Bosch Center for Artificial Intelligence, supervised by Prof. Chaim Baskin and Dotan Di Castro, where he worked on multimodal fusion between a data-rich modality, vision, and a data-poor one, radar, and on video retrieval, which led to PREGEN.
+      Gabriele Serussi is an AI researcher working on efficient world models: models that understand video, generate it and act on it while spending only the compute they need. He is a PhD student in Electrical and Computer Engineering at Ben-Gurion University of the Negev, advised by Prof. Chaim Baskin in the INSIGHT Lab. He was previously a Research Intern in the Fundamental Research team at Decart, which has been acquired by Amazon. There he worked on real-time video generation and on efficient representations for visual AI, including compact memory for stable long-horizon video generation. Before that, he was a Research Intern at the Bosch Center for Artificial Intelligence, supervised by Prof. Chaim Baskin and Dotan Di Castro, where he worked on multimodal fusion between a data-rich modality, vision, and a data-poor one, radar, and on video retrieval, which led to PREGEN.
 
       His research covers long-video understanding, generative world models and robotics. It includes HERBench (CVPR 2026), a video question answering benchmark in which every question needs at least three separate cues from the video, now part of the lmms-eval toolkit, with more than 34,000 dataset downloads; Structured Diffusion Bridges (ICML 2026), which translate between modalities with less paired data; HiMu (WACV 2027), a training-free frame selector for long videos; VEDJE (ICLR 2027), a cached reranker for scalable video-text retrieval; Recover, Then Reinforce, which post-trains a real-time video world model so that long interactions stay consistent; and a drone that localizes itself from its own rotor noise (IROS 2024, oral pitch). He also co-wrote a research grant on the adversarial evaluation of generative AI, funded by Israel's Ministry of Innovation, Science and Technology.
 
