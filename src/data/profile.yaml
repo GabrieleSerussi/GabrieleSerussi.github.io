@@ -185,6 +185,7 @@ me:
   open_to: I'm always happy to talk about world models, efficient video models, robotics and research collaborations.
   email: serussig@post.bgu.ac.il
   # To link a CV, add "cv: /cv.pdf" here and put the PDF at public/cv.pdf.
+  cv: /cv.pdf
   links:
     # hl=en: the English interface, whatever the visitor's browser language.
     scholar: https://scholar.google.com/citations?user=GJ19YUEAAAAJ&hl=en
