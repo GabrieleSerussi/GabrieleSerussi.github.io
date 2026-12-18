@@ -44,6 +44,8 @@ const papers = defineCollection({
     note: z.string().optional(),
     // What the teaser shows, for screen readers. Falls back to a generic description.
     teaser_alt: z.string().optional(),
+    // What the paper page's longer video (public/media/<id>/full.*) shows, if there is one.
+    full_alt: z.string().optional(),
     // No longer used: teasers are found by file name. Kept so older files still parse.
     teaser: z.string().optional(),
   }),

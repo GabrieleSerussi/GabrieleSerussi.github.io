@@ -43,6 +43,7 @@ The `note` field on a paper is never shown on the site, but the repo is public, 
 | Headshot | `src/assets/headshot.jpg` | Square photo, shown in a circle; optimized at build |
 | Logos | `src/assets/logos/` | `<name>.png` in colour, `<name>-dark.png` in white for dark mode, `<name>-mark.png` square for the timeline |
 | Teaser video | `public/media/<paper-id>/` | Made by the script below |
+| Paper page video | `public/media/<paper-id>/full.*`, `full-poster.jpg` | Optional longer video shown only on the paper's own page; describe it in `full_alt` |
 | Teaser still | `src/assets/teasers/<paper-id>.png` | 16:9; used when there is no video |
 | Teaser description | `teaser_alt` in papers.yaml | What the teaser shows, read out by screen readers |
 | CV | `public/cv.pdf` | Linked from the homepage once `cv: /cv.pdf` is set in profile.yaml |

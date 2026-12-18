@@ -1,16 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import { findTeaser } from '../lib/media';
+import { findTeaser, type TeaserVariant } from '../lib/media';
 
 interface Props {
   id: string;
   title: string;
   alt?: string;
   sizes?: string;
+  variant?: TeaserVariant;
 }
 
-const { id, title, alt, sizes = '100vw' } = Astro.props;
-const teaser = findTeaser(id);
+const { id, title, alt, sizes = '100vw', variant = 'teaser' } = Astro.props;
+const teaser = findTeaser(id, variant);
 ---
 {teaser.kind === 'video' && (
   <video

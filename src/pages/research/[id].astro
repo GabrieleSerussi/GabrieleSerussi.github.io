@@ -7,7 +7,7 @@ import Teaser from '../../components/Teaser.astro';
 import Contact from '../../components/Contact.astro';
 import Footer from '../../components/Footer.astro';
 import { clean, track, xHandle } from '../../lib/site';
-import { findTeaser } from '../../lib/media';
+import { findTeaser, hasFullVideo } from '../../lib/media';
 import { paperGraph } from '../../lib/seo';
 import {
   badges,
@@ -138,7 +138,7 @@ const venueFull = clean(d.venue_full);
 
       {teaser.kind !== 'none' && (
         <figure class="media paper-figure">
-          <Teaser id={paper.id} title={d.title} alt={clean(d.teaser_alt)} sizes="(min-width: 68rem) 68rem, 100vw" />
+          <Teaser id={paper.id} title={d.title} alt={(hasFullVideo(paper.id) ? clean(d.full_alt) : undefined) ?? clean(d.teaser_alt)} sizes="(min-width: 68rem) 68rem, 100vw" variant="full" />
         </figure>
       )}
 

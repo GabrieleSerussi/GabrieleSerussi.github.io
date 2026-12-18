@@ -13,25 +13,40 @@ export type Teaser =
   | { kind: 'none' };
 
 // Browsers take the first source they can play, so the smallest encodes go first.
-const VIDEO_SOURCES: [file: string, type: string][] = [
-  ['teaser.av1.webm', 'video/webm; codecs="av01.0.05M.08"'],
-  ['teaser.vp9.webm', 'video/webm; codecs="vp9"'],
-  ['teaser.mp4', 'video/mp4'],
+const VIDEO_SOURCES = (name: string): [file: string, type: string][] => [
+  [`${name}.av1.webm`, 'video/webm; codecs="av01.0.05M.08"'],
+  [`${name}.vp9.webm`, 'video/webm; codecs="vp9"'],
+  [`${name}.mp4`, 'video/mp4'],
 ];
+
+/**
+ * "teaser" is the short loop for the homepage cards and rows. "full" is an optional longer video
+ * for the paper's own page (full.* and full-poster.* in the same folder); without one, the
+ * paper page shows the teaser.
+ */
+export type TeaserVariant = 'teaser' | 'full';
+
+function findVideo(dir: string, name: string, posterName: string): Teaser | undefined {
+  const sources = VIDEO_SOURCES(name)
+    .filter(([file]) => hasPublicFile(`${dir}/${file}`))
+    .map(([file, type]) => ({ src: `/${dir}/${file}`, type }));
+  if (sources.length === 0) return undefined;
+  const poster = ['jpg', 'webp', 'png'].map((ext) => `${posterName}.${ext}`).find((file) => hasPublicFile(`${dir}/${file}`));
+  return { kind: 'video', sources, poster: poster ? `/${dir}/${poster}` : undefined };
+}
 
 const baseName = (path: string): string => (path.split('/').pop() ?? '').replace(/\.[^.]+$/, '');
 
 /** public/media/<id>/teaser.* wins; otherwise src/assets/teasers/<id>.* is used as a still. */
-export function findTeaser(id: string): Teaser {
+/** True when the paper has its own longer video for its page (public/media/<id>/full.*). */
+export const hasFullVideo = (id: string): boolean => findVideo(`media/${id}`, 'full', 'full-poster') !== undefined;
+
+export function findTeaser(id: string, variant: TeaserVariant = 'teaser'): Teaser {
   const dir = `media/${id}`;
-  const sources = VIDEO_SOURCES.filter(([file]) => hasPublicFile(`${dir}/${file}`)).map(([file, type]) => ({
-    src: `/${dir}/${file}`,
-    type,
-  }));
-  if (sources.length > 0) {
-    const poster = ['poster.jpg', 'poster.webp', 'poster.png'].find((file) => hasPublicFile(`${dir}/${file}`));
-    return { kind: 'video', sources, poster: poster ? `/${dir}/${poster}` : undefined };
-  }
+  const full = variant === 'full' ? findVideo(dir, 'full', 'full-poster') : undefined;
+  if (full) return full;
+  const video = findVideo(dir, 'teaser', 'poster');
+  if (video) return video;
   const match = Object.entries(teaserImages).find(([path]) => baseName(path) === id);
   return match ? { kind: 'image', image: match[1].default } : { kind: 'none' };
 }
