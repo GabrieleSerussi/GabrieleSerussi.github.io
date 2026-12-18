@@ -14,8 +14,9 @@ me:
   # Amazon: on 2026-11-23 Amazon announced an agreement to buy the technology behind Decart's
   # optimization stack and bring on its co-founders and research team
   # (aboutamazon.com/news/company-news/amazon-decart-ai-optimization). Gabriele asked on 2026-12-18
-  # for this exact sentence in the intro and bio: "Decart has been acquired by Amazon." The timeline
-  # shows "(acquired by Amazon)" next to Decart's name instead.
+  # for "has been acquired by Amazon"; the intro says Decart "has been acquired by Amazon" in the
+  # same sentence as the internship (2026-12-18, so Decart isn't named twice), the bio keeps
+  # "Decart has been acquired by Amazon." and the timeline shows "(acquired by Amazon)".
   intro:
     - >-
       I'm a PhD student at [Ben-Gurion University](https://www.bgu.ac.il/en/) under the
@@ -24,8 +25,8 @@ me:
     - >-
       My research is in **efficient world models**: long-video understanding, real-time video
       generation, video retrieval and robotics. I was previously a Research Intern at
-      **[:decart: Decart](https://decart.ai)**. Decart has been acquired by Amazon. Before that, I
-      was a Research Intern at the [:bosch: Bosch Center for AI](https://www.bosch-ai.com/). I hold an MSc in Computer
+      **[:decart: Decart](https://decart.ai)**, which has been acquired by Amazon, and before
+      that at the [:bosch: Bosch Center for AI](https://www.bosch-ai.com/). I hold an MSc in Computer
       Science from the Technion and a BSc in Computer Engineering from Sapienza University of Rome.
     - >-
       In my PhD, I've been studying what a model needs to see and remember to understand a long
