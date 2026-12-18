@@ -33,7 +33,8 @@ export const timelineLines = (profile: Profile): string[] =>
   profile.timeline.map((t) => {
     const when = clean(t.when);
     const text = clean(t.text);
-    return `- ${t.role}, ${t.org}${when ? ` (${when})` : ''}${text ? `. ${text}` : ''}`;
+    const note = clean(t.org_note);
+    return `- ${t.role}, ${t.org}${note ? ` (${note})` : ''}${when ? ` (${when})` : ''}${text ? `. ${text}` : ''}`;
   });
 
 /** "- Title, funder (dates). What it is and the role." lines for grants and awards. */

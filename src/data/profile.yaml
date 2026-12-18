@@ -14,7 +14,8 @@ me:
   # Amazon: on 2026-11-23 Amazon announced an agreement to buy the technology behind Decart's
   # optimization stack and bring on its co-founders and research team
   # (aboutamazon.com/news/company-news/amazon-decart-ai-optimization). Gabriele asked on 2026-12-18
-  # for this exact sentence in the intro, bio and timeline: "Decart has been acquired by Amazon."
+  # for this exact sentence in the intro and bio: "Decart has been acquired by Amazon." The timeline
+  # shows "(acquired by Amazon)" next to Decart's name instead.
   intro:
     - >-
       I'm a PhD student at [Ben-Gurion University](https://www.bgu.ac.il/en/) under the
@@ -125,17 +126,16 @@ me:
   # without one the entry shows the organisation's initial. Dates come from ORCID.
   timeline:
     - org: Decart
+      org_note: acquired by Amazon
       role: Research Intern, real-time video generation
       # From Gabriele's LinkedIn experience entry and farewell post (pasted 2026-12-18). The
       # location is left out on purpose. Gabriele allowed naming Recover, Then Reinforce here on
       # 2026-12-18.
       text: >-
-        In Decart's Fundamental Research team, I worked on machine learning research for video,
-        multimodal and generative AI, with a focus on real-time video generation. My research
-        covered efficient representations for visual AI, including compact memory for stable
-        long-horizon video generation, as well as world models and robotics. I co-authored
-        Recover, Then Reinforce, a two-stage post-training method that keeps a distilled, real-time
-        video world model consistent over long interactions. Decart has been acquired by Amazon.
+        I worked on AI that generates video in real time, in the Fundamental Research team. One
+        focus was giving these models a compact memory, so long videos stay stable. I co-authored
+        Recover, Then Reinforce, which keeps a real-time video world model consistent over long
+        interactions.
       when: "2026"
       url: https://decart.ai
       logo: decart
@@ -147,9 +147,9 @@ me:
       # PREGEN lists the Bosch Center for AI as an affiliation; Gabriele confirmed on 2026-12-18 that
       # it came from this internship and described the fusion work in these terms.
       text: >-
-        I worked on multimodal fusion between a data-rich modality, vision, and a data-poor one,
-        radar. My work on video retrieval led to PREGEN, which reaches 99.73 Recall@1 on
-        WebVid-CoVR, 27.23 points above the previous best.
+        I combined camera data, which is plentiful, with radar data, which is scarce. I also worked
+        on video search, which led to PREGEN, our method for finding videos from a reference clip
+        and a text change.
       when: 2024 to 2026
       url: https://www.bosch-ai.com/
       logo: bosch

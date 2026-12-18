@@ -109,6 +109,8 @@ const profile = defineCollection({
       .array(
         z.object({
           org: z.string(),
+          // Shown in brackets after the organisation's name, e.g. "acquired by Amazon".
+          org_note: z.string().optional(),
           role: z.string(),
           when: z.string(),
           // A sentence or two on the work, shown under the role.

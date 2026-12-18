@@ -31,7 +31,7 @@ const { entries, grants = [] } = Astro.props;
               {mark ? <Image src={mark} alt="" width={52} densities={[1, 2, 3]} /> : t.org.charAt(0)}
             </span>
             <div>
-              <p class="timeline-org">{url ? <a href={url}>{t.org}</a> : t.org}</p>
+              <p class="timeline-org">{url ? <a href={url}>{t.org}</a> : t.org}{clean(t.org_note) && <span class="timeline-org-note"> ({t.org_note})</span>}</p>
               <p class="timeline-role">{t.role}</p>
               {clean(t.text) && <p class="timeline-text">{t.text}</p>}
             </div>

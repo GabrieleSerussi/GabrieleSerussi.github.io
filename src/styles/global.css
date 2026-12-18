@@ -974,6 +974,11 @@ a:hover {
   font-weight: 650;
 }
 
+.timeline-org-note {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
 .timeline-role {
   color: var(--ink-muted);
   font-size: var(--fs-small);
