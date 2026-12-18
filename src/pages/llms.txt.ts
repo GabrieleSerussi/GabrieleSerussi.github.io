@@ -39,7 +39,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Experience and education',
     '',
-    ...timelineLines(profile),
+    ...timelineLines(profile, base),
     '',
     ...(profile.grants.length > 0 ? ['## Grants and awards', '', ...grantLines(profile), ''] : []),
     '## Selected research',

@@ -29,12 +29,12 @@ export function profileProse(profile: Profile, papers: Paper[], base: string): s
 }
 
 /** "Research Intern, Decart (dates)" lines for the experience and education timeline. */
-export const timelineLines = (profile: Profile): string[] =>
+export const timelineLines = (profile: Profile, base: string): string[] =>
   profile.timeline.map((t) => {
     const when = clean(t.when);
-    const text = clean(t.text);
     const note = clean(t.org_note);
-    return `- ${t.role}, ${t.org}${note ? ` (${note})` : ''}${when ? ` (${when})` : ''}${text ? `. ${text}` : ''}`;
+    const points = t.points.map((p) => stripMd(p, base)).join('; ');
+    return `- ${t.role}, ${t.org}${note ? ` (${note})` : ''}${when ? ` (${when})` : ''}${points ? `. Work: ${points}.` : ''}`;
   });
 
 /** "- Title, funder (dates). What it is and the role." lines for grants and awards. */

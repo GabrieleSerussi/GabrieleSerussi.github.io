@@ -113,8 +113,8 @@ const profile = defineCollection({
           org_note: z.string().optional(),
           role: z.string(),
           when: z.string(),
-          // A sentence or two on the work, shown under the role.
-          text: z.string().optional(),
+          // Short points on the work, shown under the role. [label](url) makes a link.
+          points: z.array(z.string()).default([]),
           url: z.string().optional(),
           logo: z.string().optional(),
         }),

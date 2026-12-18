@@ -55,7 +55,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...(profile.open_to ? [profile.open_to, ''] : []),
     '## Experience and education',
     '',
-    ...timelineLines(profile),
+    ...timelineLines(profile, base),
     '',
     ...(profile.grants.length > 0 ? ['## Grants and awards', '', ...grantLines(profile), ''] : []),
     '## Research interests',

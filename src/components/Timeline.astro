@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { clean } from '../lib/site';
+import { clean, inlineMd } from '../lib/site';
 import { findMark } from '../lib/media';
 
 type Profile = CollectionEntry<'profile'>['data'];
@@ -33,7 +33,11 @@ const { entries, grants = [] } = Astro.props;
             <div>
               <p class="timeline-org">{url ? <a href={url}>{t.org}</a> : t.org}{clean(t.org_note) && <span class="timeline-org-note"> ({t.org_note})</span>}</p>
               <p class="timeline-role">{t.role}</p>
-              {clean(t.text) && <p class="timeline-text">{t.text}</p>}
+              {t.points.length > 0 && (
+                <ul class="timeline-points">
+                  {t.points.map((point) => <li set:html={inlineMd(point)}></li>)}
+                </ul>
+              )}
             </div>
             {when && <p class="timeline-when">{when}</p>}
           </li>

@@ -127,15 +127,14 @@ me:
   timeline:
     - org: Decart
       org_note: acquired by Amazon
-      role: Research Intern, real-time video generation
+      role: Research Intern, supervised by Prof. Chaim Baskin
       # From Gabriele's LinkedIn experience entry and farewell post (pasted 2026-12-18). The
       # location is left out on purpose. Gabriele allowed naming Recover, Then Reinforce here on
       # 2026-12-18.
-      text: >-
-        I worked on AI that generates video in real time, in the Fundamental Research team. One
-        focus was giving these models a compact memory, so long videos stay stable. I co-authored
-        Recover, Then Reinforce, which keeps a real-time video world model consistent over long
-        interactions.
+      points:
+        - Real-time video generation and world models, in the Fundamental Research team
+        - Compact memory that keeps long generated videos stable
+        - Co-authored [Recover, Then Reinforce](/research/rtr/), which keeps real-time video world models consistent over long interactions
       when: "2026"
       url: https://decart.ai
       logo: decart
@@ -146,10 +145,9 @@ me:
         Research Intern, supervised by Prof. Chaim Baskin and Dotan Di Castro
       # PREGEN lists the Bosch Center for AI as an affiliation; Gabriele confirmed on 2026-12-18 that
       # it came from this internship and described the fusion work in these terms.
-      text: >-
-        I combined camera data, which is plentiful, with radar data, which is scarce. I also worked
-        on video search, which led to PREGEN, our method for finding videos from a reference clip
-        and a text change.
+      points:
+        - Multimodal fusion of plentiful camera data with scarce radar data
+        - Composed video retrieval, finding a video from an example clip and a text edit, which led to [PREGEN](/research/pregen/)
       when: 2024 to 2026
       url: https://www.bosch-ai.com/
       logo: bosch
