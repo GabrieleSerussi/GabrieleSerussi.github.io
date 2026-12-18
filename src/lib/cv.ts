@@ -225,9 +225,10 @@ export function cvMarkdownSections(cv: Cv, base: string): string[] {
   for (const g of cv.publications) {
     out.push(`### ${g.heading}`, '');
     for (const p of g.items) {
+      // The paper's own links first (project page, then arXiv or the PDF), then its page on this site.
       const links = [
-        ...(p.page ? [`[Page](${new URL(p.page, base).href})`] : []),
         ...p.links.map((l) => `[${l.label}](${l.href})`),
+        ...(p.page ? [`[Page](${new URL(p.page, base).href})`] : []),
       ];
       out.push(
         `- ${p.label}. ${p.authors.join(', ')}. **${p.title}**. ${stop(venueSentence(p.venue))}${p.note ? ` ${p.note}` : ''}${links.length > 0 ? ` ${links.join(' · ')}` : ''}`,

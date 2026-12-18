@@ -78,7 +78,7 @@
   full_alt: "Animation of the VEDJE pipeline in three steps: offline indexing runs the frozen visual encoder once per video and compresses each frame into a few tokens kept in temporal order; during training only, a future-delta head predicts how the frame features change a few frames later and is then discarded; and online reranking reads the query with each candidate's cache and sorts the candidates by the final score, with no visual encoding at query time."
   links:
     arxiv: "https://arxiv.org/abs/2610.11850"
-    openreview: "https://openreview.net/forum?id=ZqB0Ab4juk"
+    openreview: "https://openreview.net/forum?id=1OW8KrZY8s"
     project: "https://gabrieleserussi.github.io/vedje/"
     code: "https://github.com/GabrieleSerussi/vedje"
   bibtex: |-

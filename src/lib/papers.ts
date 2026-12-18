@@ -18,11 +18,13 @@ export async function getPapers(): Promise<Paper[]> {
   return (await getCollection('papers')).sort((a, b) => rank(a) - rank(b));
 }
 
+// Also the order links are shown in, everywhere: the project page first, then arXiv, then the
+// published paper (its PDF), so a paper without arXiv shows its PDF second (Gabriele, 2026-12-18).
 const LINK_LABELS: Record<string, string> = {
-  paper: 'Paper',
-  arxiv: 'arXiv',
-  openreview: 'OpenReview',
   project: 'Project',
+  arxiv: 'arXiv',
+  paper: 'Paper',
+  openreview: 'OpenReview',
   code: 'Code',
   dataset: 'Dataset',
   video: 'Video',
