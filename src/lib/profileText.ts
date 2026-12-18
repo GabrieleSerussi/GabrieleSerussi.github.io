@@ -32,7 +32,8 @@ export function profileProse(profile: Profile, papers: Paper[], base: string): s
 export const timelineLines = (profile: Profile): string[] =>
   profile.timeline.map((t) => {
     const when = clean(t.when);
-    return `- ${t.role}, ${t.org}${when ? ` (${when})` : ''}`;
+    const text = clean(t.text);
+    return `- ${t.role}, ${t.org}${when ? ` (${when})` : ''}${text ? `. ${text}` : ''}`;
   });
 
 /** "- Title, funder (dates). What it is and the role." lines for grants and awards. */

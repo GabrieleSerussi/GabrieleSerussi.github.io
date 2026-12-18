@@ -111,6 +111,8 @@ const profile = defineCollection({
           org: z.string(),
           role: z.string(),
           when: z.string(),
+          // A sentence or two on the work, shown under the role.
+          text: z.string().optional(),
           url: z.string().optional(),
           logo: z.string().optional(),
         }),

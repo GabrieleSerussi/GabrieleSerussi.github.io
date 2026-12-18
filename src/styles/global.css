@@ -979,6 +979,13 @@ a:hover {
   font-size: var(--fs-small);
 }
 
+.timeline-text {
+  max-width: 68ch;
+  margin-top: 0.2rem;
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
+
 .timeline-when {
   grid-column: 2;
   color: var(--ink-muted);
